@@ -4,15 +4,22 @@ async function mostrarPosts() {
     // 1. Haz el fetch a la URL de las publicaciones del usuario 1
     
     const res = await fetch("https://jsonplaceholder.typicode.com/posts?userId=1");
+    if (!res.ok) throw new Error("No se encontró la información");
+    
+    // 2. Convierte la respuesta a JSON
+
     const usuarios = await res.json();
     console.log(usuarios);
-    // 2. Convierte la respuesta a JSON
 
     // 3. Muestra los títulos en la lista con map, join e innerHTML
 
+    lista.innerHTML = usuarios
+      .map(u => `<li>${u.title} </li>`)
+      .join("");
+
   } catch (error) {
     // 4. Muestra el mensaje "No se pudo cargar la información"
-
+    console.log("Ocurrió un error:", error.message);
   }
 }
 
