@@ -3,7 +3,7 @@ async function mostrarPosts() {
   try {
     // 1. Haz el fetch a la URL de las publicaciones del usuario 1
     
-    const res = await fetch("https://jsonplaceholder.typicode.com/post?userId=1");
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts?userId=1");
     if (!res.ok) throw new Error("No se encontró la información");
     
     // 2. Convierte la respuesta a JSON
